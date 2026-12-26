@@ -20,7 +20,7 @@ export type Locale = 'zh-CN' | 'en-US';
 
 export type ThemeMode = 'light' | 'dark';
 
-export type OsKey = 'mac' | 'win';
+export type OsKey = 'mac' | 'linux' | 'win';
 
 export type PromptItem = {
   id: string;
@@ -472,10 +472,14 @@ export const links = {
   easyVibe: 'https://datawhalechina.github.io/easy-vibe/',
 } as const;
 
+// nodejs.org/en/download, macOS and Linux with the default nvm directory.
+const nodeLts = 'curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash && . "$HOME/.nvm/nvm.sh" && nvm install --lts';
+const claudeUnix = 'curl -fsSL https://claude.ai/install.sh | bash';
+
 export const envCommands = {
-  node: { mac: 'brew install node', win: 'winget install OpenJS.NodeJS.LTS', url: 'https://nodejs.org/en/download' },
-  git: { mac: 'xcode-select --install', win: 'winget install --id Git.Git -e --source winget', url: 'https://git-scm.com/downloads' },
-  claude: { mac: 'curl -fsSL https://claude.ai/install.sh | bash', win: 'irm https://claude.ai/install.ps1 | iex', url: links.claudeSetup },
+  node: { mac: nodeLts, linux: nodeLts, win: 'winget install --id OpenJS.NodeJS.LTS -e', url: 'https://nodejs.org/en/download' },
+  git: { mac: 'xcode-select --install', linux: 'sudo apt-get update && sudo apt-get install git', win: 'winget install --id Git.Git -e --source winget', url: 'https://git-scm.com/downloads' },
+  claude: { mac: claudeUnix, linux: claudeUnix, win: 'Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression', url: links.claudeSetup },
 } as const;
 
 export const toolCommands = {
@@ -587,9 +591,10 @@ export const siteContent = {
       titleTop: '三条命令',
       titleBottom: '让 AI 从聊天窗口走进你的电脑',
       desc: 'Agent 需要真实的运行时、版本控制和终端，才能读文件、跑构建、回滚错误。先选择你的系统。',
-      osLabels: { mac: 'macOS / Linux', win: 'Windows' },
+      osLabels: { mac: 'macOS', linux: 'Linux', win: 'Windows' },
       captions: { install: '终端 · zsh / bash', officialInstall: '官方安装', copy: '复制命令' },
-      macNote: 'macOS 未安装 Homebrew 时，可直接从 Node.js 官网下载安装包。',
+      macNote: 'Node.js 命令会安装 nvm。已有 nvm 可直接运行 nvm install --lts。也可用官网安装包。首次使用 Mac 时，先完成 Git 卡片的开发者工具安装。',
+      linuxNote: 'Git 命令适用于 Ubuntu 和 Debian。Node.js 命令使用 curl、bash 和默认的 nvm 目录。运行网上的安装脚本前，先核对官方链接。',
       cards: [
         {
           key: 'node',
@@ -610,7 +615,7 @@ export const siteContent = {
         {
           key: 'claude',
           title: 'Claude Code',
-          desc: '官方原生安装，后台自动更新。在项目目录输入 claude 即可启动；需要 Pro、Max、Team 或 Console 账号。',
+          desc: '原生安装会在后台更新。个人可用 Pro、Max 或 Ultra，也可用 Team、Enterprise 或 Console 账号。',
           officialLabel: '安装文档',
           icon: Terminal,
           accentClass: 'text-[#D97757]',
@@ -618,9 +623,9 @@ export const siteContent = {
       ],
       firstHourTitle: '装好之后的第一个小时',
       firstHour: [
-        { code: 'cd my-project && claude', desc: '在项目目录启动。这个文件夹，就是 Agent 的工作边界。' },
+        { code: 'claude', desc: '先在项目目录打开终端，再启动。工作目录决定起点。用 /permissions 查看授权，需要隔离时配置沙箱。' },
         { code: '/init', desc: '扫描项目生成 CLAUDE.md 初稿。删掉它自己能推断的部分，只留它猜不到的。' },
-        { code: 'Shift + Tab', desc: '切到 Plan Mode，只读不写。第一个任务是让它讲清项目结构与风险。' },
+        { code: 'Shift + Tab', desc: '按键循环切换权限模式，看到 Plan Mode 后停下。先让它说明项目结构和风险。' },
         { code: 'npm run build', desc: '先做一个小改动，跑一次构建，打开浏览器确认。闭环跑通，再放大任务。' },
       ],
     },
@@ -848,9 +853,10 @@ export const siteContent = {
       titleTop: 'Three commands',
       titleBottom: 'move AI from a chat window into your machine',
       desc: 'Agents need a real runtime, version control, and a terminal to read files, run builds, and roll back mistakes. Pick your system first.',
-      osLabels: { mac: 'macOS / Linux', win: 'Windows' },
+      osLabels: { mac: 'macOS', linux: 'Linux', win: 'Windows' },
       captions: { install: 'Terminal · zsh / bash', officialInstall: 'Official install', copy: 'Copy command' },
-      macNote: 'No Homebrew on macOS? Download the installer from nodejs.org instead.',
+      macNote: 'On a new Mac, install the developer tools on the Git card first. The Node.js command installs nvm. If you already use nvm, run nvm install --lts. The official installer also works.',
+      linuxNote: 'The Git command is for Ubuntu and Debian. Node.js setup uses curl, bash and the default nvm directory. Check the official links before running installer scripts.',
       cards: [
         {
           key: 'node',
@@ -871,7 +877,7 @@ export const siteContent = {
         {
           key: 'claude',
           title: 'Claude Code',
-          desc: 'Official native install with background updates. Type claude inside a project to start; requires a Pro, Max, Team, or Console account.',
+          desc: 'The native installer updates in the background. Sign in with Pro, Max, Ultra, Team, Enterprise or a Console account.',
           officialLabel: 'Setup docs',
           icon: Terminal,
           accentClass: 'text-[#D97757]',
@@ -879,9 +885,9 @@ export const siteContent = {
       ],
       firstHourTitle: 'Your first hour after install',
       firstHour: [
-        { code: 'cd my-project && claude', desc: 'Start inside the project. That folder is the agent’s working boundary.' },
+        { code: 'claude', desc: 'Open a terminal in your project. Check tool access with /permissions and configure a sandbox when you need isolation.' },
         { code: '/init', desc: 'Scan the project and draft CLAUDE.md. Delete what it can infer; keep only what it cannot guess.' },
-        { code: 'Shift + Tab', desc: 'Switch to Plan Mode: read-only. First task: have it explain the structure and the risks.' },
+        { code: 'Shift + Tab', desc: 'Cycle through the permission modes until you see Plan Mode. Ask it to explain the project structure and risks.' },
         { code: 'npm run build', desc: 'Make one small change, build, check it in the browser. Once the loop works, scale up.' },
       ],
     },

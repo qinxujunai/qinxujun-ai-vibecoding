@@ -41,7 +41,7 @@ Windows 推荐直接双击根目录的 `start.bat`。
 macOS / Linux：
 
 ```bash
-sh start.sh
+bash start.sh
 ```
 
 也可以手动执行：
@@ -54,8 +54,12 @@ npm run dev
 默认地址：
 
 ```text
-http://localhost:3000
+http://127.0.0.1:3000
 ```
+
+本地开发只监听回环地址。端口被占用时会停止。确需在可信局域网真机联调时可临时执行 `npx vite --host 0.0.0.0 --port 3000 --strictPort`，完成后关闭服务。
+
+安装卡片分 macOS、Linux 和 Windows。Linux 的 Git 命令适用于 Ubuntu 和 Debian。Claude Code 的账号、工作目录、权限模式与沙箱说明见 [SOURCES.md](SOURCES.md)。
 
 ## 构建验证
 

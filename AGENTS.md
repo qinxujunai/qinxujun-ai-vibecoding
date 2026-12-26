@@ -22,6 +22,7 @@
 - 导航栏左上角的「‹ 返回」只对从作者个人网站点进来的访客显示（`Navbar.tsx` 的 `useBackLink` 读 sessionStorage 的 `qxj.back`；约定见个人网站仓库 `docs/back-link.md`），直接打开本站看不到。
 - `public/llms.txt` 是给 AI Agent 的站点导航，章节变化时同步更新。
 - `README.md` 面向人类维护者，`AGENTS.md` 面向接管项目的 Agent，`CLAUDE.md` 只保留指向本文件的轻量入口，`PROMPTS.md` 记录指令库结构与来源，`SOURCES.md` 列出页面事实的一手出处。
+- 安装命令按 macOS、Linux、Windows 分开维护。更新账号与权限时核对官方文档，确保中英文一致。开发服务器默认仅本机可访问。
 - 本仓库不依赖后端服务、数据库、Express、Gemini SDK 或运行时环境变量。
 
 ## 1. 核心哲学与上下文外脑 (Philosophy & Context Engine)

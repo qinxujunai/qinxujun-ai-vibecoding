@@ -38,7 +38,7 @@ echo [2/2] Starting Development Server...
 echo A new browser tab should open shortly.
 echo.
 
-start "" /b powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Sleep -Seconds 3; Start-Process 'http://localhost:3000'"
-call npm run dev -- --host 0.0.0.0
+start "" /b powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Sleep -Seconds 3; Start-Process 'http://127.0.0.1:3000'"
+call npm run dev
 
 pause

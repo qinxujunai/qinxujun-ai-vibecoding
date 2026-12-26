@@ -8,6 +8,15 @@
 - [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（Anthropic Engineering）：把“上下文是有限预算”讲透：最少的高信号 token、即时检索、压缩与子代理。
 - [My LLM codegen workflow atm](https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/)（Harper Reed）：从想法到规格再到计划的经典长文，“一次只问一个问题”的出处。最容易上手的一套方法。
 
+## 安装与权限
+
+2026-12-26 对照以下官方说明核对中英文安装卡片。
+
+- [Node.js 下载](https://nodejs.org/en/download)与 [nvm](https://github.com/nvm-sh/nvm/tree/v0.42.0) 说明如何安装管理器、加载当前终端并选择 LTS。默认路径为 ~/.nvm。
+- [Git 的 Linux 安装指南](https://git-scm.com/install/linux)列出按发行版选择的软件包命令。[macOS 安装指南](https://git-scm.com/install/mac)说明如何安装 Xcode 命令行工具。
+- [Claude Code 安装](https://code.claude.com/docs/en/setup)列出原生安装命令、后台更新及支持的账号。[权限模式](https://code.claude.com/docs/en/permission-modes)解释 Shift+Tab 如何切换模式。[工具授权](https://code.claude.com/docs/en/permissions)和[沙箱](https://code.claude.com/docs/en/sandboxing)分别控制工具使用和进程隔离。
+- [Vite 开发服务器](https://vite.dev/config/server-options)说明了监听地址与端口占用时的行为。[安全公告 GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)给出应升级的版本范围。
+
 ## 工作流与方法
 
 - [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)（Anthropic Engineering）：先用最简单的模式，只在必要时增加复杂度。分清 workflow 与 agent 的边界。

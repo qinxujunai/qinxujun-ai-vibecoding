@@ -6,14 +6,15 @@ import { useSiteSettings } from '../../context/SiteSettings';
 
 function detectOs(): OsKey {
   if (typeof navigator === 'undefined') return 'mac';
-  return /Win/i.test(navigator.userAgent) ? 'win' : 'mac';
+  if (/Windows/i.test(navigator.userAgent)) return 'win';
+  return /Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent) ? 'linux' : 'mac';
 }
 
 export default function Environment() {
   const { content } = useSiteSettings();
   const { environment } = content;
   const [os, setOs] = useState<OsKey>(detectOs);
-  const osKeys: OsKey[] = ['mac', 'win'];
+  const osKeys: OsKey[] = ['mac', 'linux', 'win'];
 
   return (
     <section id="environment" className="border-t border-[var(--border-subtle)] bg-[var(--page-bg)] py-24 md:py-32">
@@ -27,9 +28,22 @@ export default function Environment() {
                 key={key}
                 type="button"
                 role="tab"
+                id={'environment-' + key}
+                aria-controls="environment-instructions"
+                tabIndex={os === key ? 0 : -1}
                 aria-selected={os === key}
+                onKeyDown={(event) => {
+                  const from = osKeys.indexOf(key);
+                  const next = event.key === 'ArrowRight' ? (from + 1) % osKeys.length
+                    : event.key === 'ArrowLeft' ? (from + osKeys.length - 1) % osKeys.length
+                    : event.key === 'Home' ? 0 : event.key === 'End' ? osKeys.length - 1 : -1;
+                  if (next < 0) return;
+                  event.preventDefault();
+                  setOs(osKeys[next]);
+                  document.getElementById('environment-' + osKeys[next])?.focus();
+                }}
                 onClick={() => setOs(key)}
-                className={`rounded-full px-5 py-2 text-[13px] font-semibold transition-all duration-300 ${os === key ? 'bg-[var(--surface-card)] text-apple-text shadow-sm' : 'text-apple-text-muted hover:text-apple-text'}`}
+                className={`min-h-11 rounded-full px-4 py-2 text-[13px] font-semibold transition-all duration-300 ${os === key ? 'bg-[var(--surface-card)] text-apple-text shadow-sm' : 'text-apple-text-muted hover:text-apple-text'}`}
               >
                 {environment.osLabels[key]}
               </button>
@@ -37,7 +51,9 @@ export default function Environment() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <div id="environment-instructions" role="tabpanel" aria-labelledby={'environment-' + os}>
+        {os !== 'win' && <p className="mx-auto mt-5 max-w-2xl text-center text-[13px] leading-relaxed text-apple-text-muted">{os === 'mac' ? environment.macNote : environment.linuxNote}</p>}
+        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {environment.cards.map((card, idx) => {
             const Icon = card.icon;
             const cmd = envCommands[card.key];
@@ -64,7 +80,7 @@ export default function Environment() {
             );
           })}
         </div>
-        {os === 'mac' ? <p className="mt-4 text-center text-[12px] text-apple-text-muted">{environment.macNote}</p> : null}
+        </div>
 
         <Reveal className="mt-20">
           <h3 className="mb-8 text-center text-[13px] font-semibold text-apple-text-muted">{environment.firstHourTitle}</h3>

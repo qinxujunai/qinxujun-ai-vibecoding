@@ -33,6 +33,8 @@ jobs:
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          user_name: qinxujunai
+          user_email: 266454737+qinxujunai@users.noreply.github.com
           publish_dir: ./dist
           publish_branch: gh-pages
           commit_message: Deploy ${{ github.sha }}
