@@ -19,8 +19,9 @@
     <script>
       (() => {
         const key = 'ai-vibecoding.theme';
+        const sharedKey = 'qxj.theme';
         let stored = null;
-        try { stored = localStorage.getItem(key); } catch (e) {}
+        try { stored = localStorage.getItem(key) || localStorage.getItem(sharedKey); } catch (e) {}
         const theme = stored === 'light' || stored === 'dark'
           ? stored
           : window.matchMedia('(prefers-color-scheme: dark)').matches

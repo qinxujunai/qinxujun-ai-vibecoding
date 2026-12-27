@@ -13,6 +13,7 @@ type SiteSettingsContextValue = {
 
 const LOCALE_KEY = 'ai-vibecoding.locale';
 const THEME_KEY = 'ai-vibecoding.theme';
+const SHARED_THEME_KEY = 'qxj.theme';
 
 const SiteSettingsContext = createContext<SiteSettingsContextValue | null>(null);
 
@@ -35,13 +36,16 @@ function writeStorage(key: string, value: string) {
 
 function readStoredLocale(): Locale {
   if (typeof window === 'undefined') return 'zh-CN';
+  const param = new URLSearchParams(window.location.search).get('lang');
+  if (param === 'en' || param === 'en-US') return 'en-US';
+  if (param === 'zh' || param === 'zh-CN') return 'zh-CN';
   const stored = readStorage(LOCALE_KEY);
   return stored === 'en-US' || stored === 'zh-CN' ? stored : 'zh-CN';
 }
 
 function readStoredTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'light';
-  const stored = readStorage(THEME_KEY);
+  const stored = readStorage(THEME_KEY) || readStorage(SHARED_THEME_KEY);
   if (stored === 'light' || stored === 'dark') return stored;
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
@@ -67,6 +71,7 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
   const setTheme = useCallback((nextTheme: ThemeMode) => {
     setThemeState(nextTheme);
     writeStorage(THEME_KEY, nextTheme);
+    writeStorage(SHARED_THEME_KEY, nextTheme);
   }, []);
 
   useEffect(() => {
